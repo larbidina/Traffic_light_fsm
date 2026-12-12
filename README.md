@@ -1,32 +1,40 @@
-```markdown
-# 🚦 Traffic-Light-FSM : Simulateur Synchrone de Feu Tricolore avec Bascules D
+# 🚦 Synchronous Traffic Light Controller (Moore FSM)
 
-Ce projet implémente une **Machine à États Finis (FSM)** de type Moore modélisant un carrefour routier intelligent équipé d'un passage piéton à bouton-poussoir.
+A cycle-accurate Python simulation of a synchronous **Moore Finite State Machine (FSM)** controlling a road intersection with a pedestrian push-button request.
 
-La particularité de cette simulation est de reproduire le comportement matériel réaliste d'un circuit logique séquentiel en modélisant des **bascules D (D Flip-Flops)** comme registres de mémorisation d'état.
-
----
-
-## 📝 Caractéristiques du Projet
-
-- **Modélisation Matérielle Abstraite :** Implémentation d'une classe `DFlipFlop` simulant le comportement synchrone sur front montant d'horloge.
-- **Machine de Moore à 4 États :**
-  - `S0` (00) : Feu vert voitures / feu rouge piétons (État de repos).
-  - `S1` (01) : Feu orange voitures (durée : 2s) / feu rouge piétons.
-  - `S2` (10) : Feu rouge voitures / feu vert piétons (durée : 5s).
-  - `S3` (11) : Tout rouge de sécurité (durée : 1s).
-- **Gestion des Événements :** Prise en compte d'un appui bouton piéton déclenchant le cycle de transition.
-- **Historique des États :** Enregistrement et affichage formaté de toutes les transitions effectives dans la console.
-- **Interface Interactive :** Un tableau de bord dynamique utilisant `ipywidgets` pour piloter la simulation en temps réel.
-- **Visualisation Graphique :** Chronogrammes générés avec `Matplotlib` mettant en relation l'évolution des états de la FSM et l'état de la sortie physique (Feu Vert Piéton) au fil du temps.
+Instead of relying on high-level conditional logic, this project models the actual hardware behavior of sequential digital circuits using **D Flip-Flops** synchronized on rising clock edges (`CLK`).
 
 ---
 
-## 🚀 Comment l'utiliser ?
+## ⚙️ Hardware Architecture & State Encoding
 
-### Prérequis
-Assurez-vous d'avoir installé les dépendances nécessaires :
+The controller is built around a 2-bit state register (`Q1`, `Q0`) and a synchronous timer:
+
+* **`S0` (`00`) — Idle / Normal Traffic:** Cars `GREEN`, Pedestrians `RED`.
+* **`S1` (`01`) — Car Transition:** Cars `YELLOW` (`2s`), Pedestrians `RED`.
+* **`S2` (`10`) — Pedestrian Crossing:** Cars `RED`, Pedestrians `GREEN` (`5s`).
+* **`S3` (`11`) — Safety Clearance:** All `RED` (`1s`) before returning to `S0`.
+
+---
+
+## ✨ Key Features
+
+* **Hardware-Accurate Modeling:** Custom `DFlipFlop` class separating combinational next-state logic (`compute_next_state`) from sequential clock-edge updates (`tick`).
+* **Transition Logger:** Records state changes and register binary values (`Q1Q0`) at each clock cycle.
+* **Timing Diagrams (Chronograms):** Dual-axis `Matplotlib` plots correlating internal FSM states with the physical pedestrian green signal (`P_vert`).
+* **Interactive Dashboard:** Real-time step-by-step control (`ipywidgets`) to trigger pedestrian requests and observe latch behavior.
+
+---
+
+## 📊 Simulation Results
+
+*(Tip: Export your dual-axis Matplotlib chart as `chronogram.png`, upload it to a `docs/` folder in your repo, and uncomment the line below)*
+<!-- ![FSM Timing Diagram](docs/chronogram.png) -->
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
 ```bash
 pip install matplotlib ipywidgets
-```
-
