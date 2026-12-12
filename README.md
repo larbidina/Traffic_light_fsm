@@ -30,7 +30,3 @@ Assurez-vous d'avoir installé les dépendances nécessaires :
 pip install matplotlib ipywidgets
 ```
 
-### Structure des fichiers à uploader
-1. `traffic_light_fsm.py` : Contient tout le code source Python (les classes `DFlipFlop`, `TrafficLightFSM` et la logique de simulation).
-2. `README.md` : Ce fichier de description.
-```
